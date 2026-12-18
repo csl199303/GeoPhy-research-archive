@@ -1,13 +1,10 @@
 # GeoPhy research archive
 
-**Access:** Private  
-**Review for public release:** 13 December 2027 (Asia/Shanghai)
-
-This repository contains a limited statistical subset for *GeoPhy versus direct learning for cross-configuration prediction of solid rocket motor histories*. It supports checks of the paired run summaries and the instance counts in the second revision.
+This public repository contains two CSV files and a Python verification script for *GeoPhy Versus Direct Learning for Cross-Configuration Prediction of Solid Rocket Motor Histories*. The files let readers check the paired comparisons across five runs of three models and count how often GeoPhy had a lower, equal or higher error across 15 instances.
 
 ## Reproduce the reported summaries
 
-From the repository root, run the following with Python 3.10 or newer. The script uses only the Python standard library, reads two local CSV files and prints the results.
+Run the following command from the repository root with Python 3.10 or later. We verified the results with Python 3.12.10. The script uses only the Python standard library.
 
 ```sh
 python analysis/check_summary.py
@@ -15,20 +12,18 @@ python analysis/check_summary.py
 
 | File | Contents |
 | --- | --- |
-| [Paired scores](data/paired_scores.csv) | Five runs of three models. Each unitless score is the equal-weight mean of the five held-out family errors. Lower is better. |
-| [Instance directions](data/instance_directions.csv) | Fifteen rows, one per instance. Each column compares GeoPhy with the model named in the header. |
-| [Summary script](analysis/check_summary.py) | Means, sample standard deviations, paired differences, two-sided 95% intervals, Pearson correlations and descriptive counts. |
+| [Paired scores](data/paired_scores.csv) | Five paired runs of three models. Each score is the equally weighted mean of the five held-out family errors. Lower scores indicate smaller errors. |
+| [Instance directions](data/instance_directions.csv) | One row for each of 15 instances. Each column compares GeoPhy with the model named in the header. |
+| [Verification script](analysis/check_summary.py) | Means, sample standard deviations, paired differences, two-sided 95% intervals, Pearson correlations and instance counts. |
 
-## Reading the data
+## Check the results
 
-The run labels 1–5 replace the original training seed identifiers. Keep each row intact when comparing columns. Scores are rounded to six decimals so the displayed summary statistics can be checked to three significant digits. Intervals describe training variability across five paired runs on fixed cases. The calculation follows the paired contrasts in Figure 9.
+The run labels 1–5 replace the training seed identifiers. Keep each row intact when comparing models. The scores are rounded to six decimal places. The paired intervals describe training variability across five runs on the same cases.
 
-For the instance counts in Table 5, `lower`, `equal` and `higher` describe GeoPhy’s error relative to each comparator **before rounding**. The rows are sorted by outcome, without names or instance identifiers. Repeated rows represent separate instances. This file supports recounting the directions, not reconstructing the underlying errors.
+Subtracting each comparator’s score from GeoPhy’s score gives a mean difference of **−0.199** against Direct-TCN (Table 4) and **−0.00376** against Geometry-Direct-TCN (Table 6a).
 
-The expected lower / equal / higher counts are **11 / 0 / 4** against Direct-TCN and **5 / 0 / 10** against Geometry-Direct-TCN. The corresponding paired macro differences are **−0.199** and **−0.00376**. Counts indicate frequency; means also reflect the size of the differences.
+For Table 5, `lower`, `equal` and `higher` describe GeoPhy’s error relative to each comparator before rounding. The rows are sorted by outcome and omit instance identifiers. Repeated rows represent distinct instances. The counts in that order are **11 / 0 / 4** against Direct-TCN and **5 / 0 / 10** against Geometry-Direct-TCN.
 
-## Scope and access
+## Access to additional materials
 
-This is a partial deposit of aggregate results and statistical code. It excludes individual histories, geometry records, training and simulation software, model files and project correspondence. It does not support rerunning the original experiments.
-
-The repository will remain private until at least **13 December 2027**. This is a review date, not an automatic publication date. Access remains restricted after that date unless the owner explicitly approves a public release following the project team's review. Requests for verification may be directed to the corresponding author using the manuscript contact details. Access is subject to project approval, institutional requirements and applicable software licenses.
+The two CSV files and the verification script are publicly available. The authors have reserved the full processed histories and model code for follow-up research. Researchers may request specific materials for verification from the corresponding author. Access to those additional materials requires project approval and compliance with institutional requirements and software licenses.
